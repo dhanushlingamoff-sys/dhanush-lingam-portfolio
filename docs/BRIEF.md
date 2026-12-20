@@ -518,6 +518,8 @@ Wait for my approval of the design direction before proceeding with implementati
   | Tooling | Git · GitHub · ESLint · Prettier |
   | Deployment | Frontend → Vercel · Express API → separate Vercel project (zero-config Express, free Hobby) · DB → Neon |
 
+  Region: Neon project in **AWS Asia Pacific 1 (Singapore)** → set the Express API's Vercel function region to **`sin1`** (Vercel default is `iad1`) so API and DB are co-located.
+
   Repo layout: `frontend/` (Next.js), `backend/` (Express; `app.ts` exports the app for Vercel, `server.ts` with `app.listen()` for local/other hosts), `docs/`. Render free tier rejected (15-min sleep, 30–50 s cold starts). Express stays portable to Hostinger/Railway later.
 
 ### Decisions pending
