@@ -16,7 +16,7 @@ type Props = {
 };
 
 /** Same inset the reference uses for the first and last column. */
-const EDGE = { ["--edge" as string]: "clamp(1.25rem,5vw,4.5rem)" };
+const EDGE = { ["--edge" as string]: "var(--pad)" };
 
 /**
  * Work list modelled on the reference: thin lines between rows; the hovered
@@ -62,7 +62,7 @@ export function ProjectList({ projects, variant = "large" }: Props) {
   return (
     <div style={EDGE}>
       {small ? (
-        <div className={cn("hidden pb-[clamp(1.5rem,4vw,2.5rem)] md:grid", cols)}>
+        <div data-reveal="item" className={cn("hidden pb-[var(--gap)] md:grid", cols)}>
           {["Client", "Location", "Services", "Year"].map((h, i) => (
             <p
               key={h}
@@ -108,12 +108,12 @@ export function ProjectList({ projects, variant = "large" }: Props) {
           ) : (
             <div
               className={cn(
-                "grid items-center gap-y-2 px-[var(--edge)] pb-[calc(clamp(5rem,21vh,12rem)/3)] pt-[calc(clamp(5rem,21vh,12rem)/3.5)] md:px-0",
+                "grid items-center gap-y-2 px-[var(--edge)] pb-[calc(var(--section)/3)] pt-[calc(var(--section)/3.5)] md:px-0",
                 cols,
               )}
             >
               <div className="md:pl-[var(--edge)]">{title}</div>
-              <div className="md:pl-[clamp(1.5rem,4vw,2.5rem)] md:pr-[calc(var(--edge)*0.5)] md:pt-[1em]">
+              <div className="md:pl-[var(--gap)] md:pr-[calc(var(--edge)*0.5)] md:pt-[1em]">
                 {detail(project.service)}
               </div>
             </div>
@@ -122,7 +122,7 @@ export function ProjectList({ projects, variant = "large" }: Props) {
           const rowClass = "group/row block transition-opacity duration-300 hover:opacity-[0.33]";
 
           return (
-            <li key={project.slug} data-row={i} className="border-t border-line" onPointerEnter={() => setActive(i)}>
+            <li key={project.slug} data-row={i} data-reveal="item" className="border-t border-line" onPointerEnter={() => setActive(i)}>
               {project.hasCaseStudy ? (
                 <TransitionLink href={`/work/${project.slug}`} className={rowClass}>
                   {row}

@@ -124,6 +124,7 @@ export function ContactForm() {
         return (
           <div
             key={f.name}
+            data-reveal="item"
             className={cn(
               "relative border-b border-white/20 px-[2.75em] text-[1.33em] max-[720px]:pl-[1.5em] max-[720px]:pr-0 max-[720px]:text-[1.15em]",
               i === 0 && "border-t",
@@ -154,7 +155,7 @@ export function ContactForm() {
       })}
 
       {/* Round send button hanging off the last line, like the reference */}
-      <div className="relative z-[5] float-right -translate-x-[20%] -translate-y-[60%]">
+      <div data-reveal="item" data-reveal-delay="0.2" className="relative z-[5] float-right -translate-x-[20%] -translate-y-[60%]">
         <Magnetic>
           <button
             type="submit"

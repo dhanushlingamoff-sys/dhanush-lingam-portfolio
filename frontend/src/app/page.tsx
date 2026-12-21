@@ -17,11 +17,12 @@ export default function Home() {
       <section
         aria-labelledby="recent-work"
         className="container-site"
-        style={{ ["--edge" as string]: "clamp(1.25rem,5vw,4.5rem)" }}
+        style={{ ["--edge" as string]: "var(--pad)" }}
       >
         <h2
           id="recent-work"
-          className="pb-[clamp(1.5rem,4vw,2.5rem)] text-label text-muted max-lg:sr-only lg:pl-[var(--edge)]"
+          data-reveal="item"
+          className="pb-[var(--gap)] text-label text-muted max-lg:sr-only lg:pl-[var(--edge)]"
         >
           Recent work
         </h2>
@@ -33,10 +34,12 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="flex justify-center pb-[calc(clamp(5rem,21vh,12rem)-2.5vw)] lg:pt-[calc(clamp(5rem,21vh,12rem)/2)]">
+      <div className="flex justify-center pb-[calc(var(--section)-2.5vw)] lg:pt-[calc(var(--section)/2)]">
+        <div data-reveal="item">
         <PillButton href="/work">
           More work <sup className="text-[0.7em] opacity-60">{projects.length}</sup>
         </PillButton>
+        </div>
       </div>
     </>
   );

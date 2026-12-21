@@ -12,8 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const SECTION = "clamp(5rem,21vh,12rem)";
-const MEDIUM = "mx-auto w-full max-w-[110rem] px-[clamp(1.25rem,5vw,4.5rem)] lg:px-[clamp(2.5rem,10vw,9rem)]";
+const SECTION = "var(--section)";
+const MEDIUM = "mx-auto w-full max-w-[100rem] px-[var(--pad-md)]";
 
 function Avatar({ className, sizes }: { className: string; sizes: string }) {
   return (
@@ -64,7 +64,7 @@ export default function ContactPage() {
       <div className={MEDIUM} style={{ paddingTop: `calc(${SECTION} * 1.33 + 4rem)`, paddingBottom: `calc(${SECTION} / 3)` }}>
         {/* Row 1: heading + portrait */}
         <div className="flex flex-wrap">
-          <div className="w-full md:w-[73%] md:pr-[calc(clamp(2.5rem,8vw,8rem)/2)]">
+          <div className="w-full md:w-[73%] md:pr-[calc(var(--pad)/2)]">
             <h1 className="text-display">
               <span className="block">
                 <Avatar className="mr-[0.125em] inline-flex size-[0.95em] translate-y-[0.1em] align-baseline md:hidden" sizes="80px" />
@@ -74,23 +74,25 @@ export default function ContactPage() {
             </h1>
           </div>
           <div
-            className="relative w-full max-md:h-[calc(clamp(5rem,21vh,12rem)*.75)] md:w-[27%] md:pl-[calc(clamp(2.5rem,8vw,8rem)/2)]"
+            data-reveal="item"
+            data-reveal-delay="0.25"
+            className="relative w-full max-md:h-[calc(var(--section)*.75)] md:w-[27%] md:pl-[calc(var(--pad)/2)]"
             style={{ paddingTop: "calc(clamp(3.25rem,7vw,8rem) * .875 * 1.175)" }}
           >
             <Avatar className="hidden size-[clamp(4.5rem,7vw,8rem)] md:block" sizes="128px" />
-            <Arrow className="absolute w-[0.9em] max-md:-top-[4em] max-md:right-[0.5em] max-md:-scale-x-100 md:bottom-[calc(clamp(5rem,21vh,12rem)*-.5)] md:-translate-y-1/2" />
+            <Arrow className="absolute w-[0.9em] max-md:-top-[4em] max-md:right-[0.5em] max-md:-scale-x-100 md:bottom-[calc(var(--section)*-.5)] md:-translate-y-1/2" />
           </div>
         </div>
 
         {/* Row 2: form + details */}
-        <div className="flex flex-wrap md:pt-[clamp(5rem,21vh,12rem)]">
-          <div className="w-full max-md:order-2 max-md:pt-[calc(clamp(5rem,21vh,12rem)*.25)] md:w-[73%] md:pr-[calc(clamp(2.5rem,8vw,8rem)/2)]">
+        <div className="flex flex-wrap md:pt-[var(--section)]">
+          <div className="w-full max-md:order-2 max-md:pt-[calc(var(--section)*.25)] md:w-[73%] md:pr-[calc(var(--pad)/2)]">
             <ContactForm />
           </div>
 
-          <aside className="w-full max-md:order-1 md:w-[27%] md:pl-[calc(clamp(2.5rem,8vw,8rem)/2)]">
-            <h2 className="pb-3 text-label text-white/50">Contact details</h2>
-            <ul className="pb-[2.5em]">
+          <aside className="w-full max-md:order-1 md:w-[27%] md:pl-[calc(var(--pad)/2)]">
+            <h2 data-reveal="item" className="pb-3 text-label text-white/50">Contact details</h2>
+            <ul data-reveal="item" className="pb-[2.5em]">
               <DetailLink href={`mailto:${site.email}`}>{site.email.split("@")[0]}@<wbr />{site.email.split("@")[1]}</DetailLink>
               {site.phone ? <DetailLink href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</DetailLink> : null}
               {site.resume ? (
@@ -100,15 +102,15 @@ export default function ContactPage() {
               ) : null}
             </ul>
 
-            <h2 className="pb-3 text-label text-white/50">Details</h2>
-            <ul className="pb-[2.5em]">
-              <li className="flex h-[2em] items-center">{site.name}</li>
-              <li className="flex h-[2em] items-center">{site.role}</li>
-              <li className="flex h-[2em] items-center">Location: {site.location}</li>
+            <h2 data-reveal="item" className="pb-3 text-label text-white/50">Details</h2>
+            <ul data-reveal="item" className="pb-[2.5em]">
+              <li className="py-[0.25em] leading-[1.5]">{site.name}</li>
+              <li className="py-[0.25em] leading-[1.5]">{site.role}</li>
+              <li className="py-[0.25em] leading-[1.5]">Location: {site.location}</li>
             </ul>
 
-            <h2 className="pb-3 text-label text-white/50 max-md:hidden">Socials</h2>
-            <ul className="pb-[2.5em] max-md:hidden">
+            <h2 data-reveal="item" className="pb-3 text-label text-white/50 max-md:hidden">Socials</h2>
+            <ul data-reveal="item" className="pb-[2.5em] max-md:hidden">
               {site.socials.map((s) => (
                 <DetailLink key={s.label} href={s.href} external>
                   {s.label}
@@ -119,7 +121,7 @@ export default function ContactPage() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[110rem]">
+      <div className="mx-auto w-full max-w-[100rem]">
         <FooterBar tight />
       </div>
     </div>

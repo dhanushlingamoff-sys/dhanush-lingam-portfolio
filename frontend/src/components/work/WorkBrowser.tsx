@@ -90,11 +90,11 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
   const fadeClass = cn(fading ? "opacity-0 transition-opacity duration-[250ms] ease-out" : "animate-work-in");
 
   return (
-    <div style={{ ["--edge" as string]: "clamp(1.25rem,5vw,4.5rem)" }}>
+    <div style={{ ["--edge" as string]: "var(--pad)" }}>
       {/* Keeps the heading order h1 → h2 → h3 (project titles) */}
       <h2 className="sr-only">Projects</h2>
       {/* Filter row */}
-      <div className="flex justify-between px-[calc(var(--edge)*0.96)] pb-[calc(clamp(5rem,21vh,12rem)/2)] max-[540px]:px-[var(--edge)]">
+      <div data-reveal="item" className="flex justify-between px-[calc(var(--edge)*0.96)] pb-[calc(var(--section)/2)] max-[540px]:px-[var(--edge)]">
         <div role="group" aria-label="Filter projects" className="flex flex-wrap gap-[0.5em] max-[460px]:text-[0.89em] max-[390px]:text-[0.83em]">
           {filters.map((f) => (
             <FilterButton
@@ -147,7 +147,7 @@ export function WorkBrowser({ projects }: { projects: Project[] }) {
       <div key={fadeKey} className={fadeClass}>
         {/* List: desktop only */}
         {shown.view === "list" ? (
-          <div className="hidden pb-[calc(clamp(5rem,21vh,12rem)*0.5)] lg:block">
+          <div className="hidden pb-[calc(var(--section)*0.5)] lg:block">
             <ProjectList projects={visible} variant="small" />
           </div>
         ) : null}

@@ -25,10 +25,10 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
   const laneName = (i: number) => flow.lanes[i]?.label ?? "";
 
   return (
-    <figure className="bg-dark px-[clamp(1.25rem,5vw,4.5rem)] py-[clamp(3rem,8vw,6rem)] text-white">
+    <figure className="bg-dark px-[var(--pad)] py-[clamp(3rem,8vw,6rem)] text-white">
       <figcaption className="flex flex-wrap items-end justify-between gap-[1em] pb-[clamp(2rem,5vw,4rem)]">
-        <h2 className="text-headline max-w-[12em]">{flow.title}</h2>
-        {flow.note ? <p className="max-w-[24em] leading-[1.66] text-muted-dark">{flow.note}</p> : null}
+        <h2 data-reveal="lines" className="text-headline max-w-[12em]">{flow.title}</h2>
+        {flow.note ? <p data-reveal="item" data-reveal-delay="0.15" className="max-w-[24em] leading-[1.66] text-muted-dark">{flow.note}</p> : null}
       </figcaption>
 
       {/* Large screens: sequence diagram */}
@@ -48,7 +48,7 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
         {/* Lane headers */}
         <div className="relative grid" style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}>
           {flow.lanes.map((lane) => (
-            <div key={lane.label} className="flex flex-col items-center text-center">
+            <div key={lane.label} data-reveal="item" className="flex flex-col items-center text-center">
               <span
                 className={cn(
                   "rounded-full px-[1.2em] py-[0.7em] leading-none",
@@ -70,7 +70,7 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
             const width = (Math.abs(step.to - step.from) / n) * 100;
             const mine = flow.lanes[step.from]?.mine || flow.lanes[step.to]?.mine;
             return (
-              <li key={`${i}-${step.label}`} className="relative h-[4.25em]">
+              <li key={`${i}-${step.label}`} data-reveal="item" className="relative h-[4.25em]">
                 {self ? (
                   <span
                     className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-accent px-[1em] py-[0.55em] text-[0.875em] leading-none"
@@ -99,7 +99,7 @@ export function FlowDiagram({ flow }: { flow: Flow }) {
       {/* Smaller screens + screen readers: the same steps as a list */}
       <ol className="border-b border-white/15 lg:sr-only">
         {flow.steps.map((step, i) => (
-          <li key={`${i}-${step.label}`} className="flex gap-[1em] border-t border-white/15 py-[1.1em]">
+          <li key={`${i}-${step.label}`} data-reveal="item" className="flex gap-[1em] border-t border-white/15 py-[1.1em]">
             <span className="pt-[0.2em] text-[0.75rem] text-muted-dark">{String(i + 1).padStart(2, "0")}</span>
             <span>
               <span className="block">{step.label}</span>

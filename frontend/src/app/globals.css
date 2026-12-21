@@ -41,6 +41,31 @@
 }
 
 /*
+ * Spacing system (same breakpoints as the reference site):
+ *   --pad      page edge          --pad-md  narrow ("medium") sections: 2× edge, 1× on phones
+ *   --gap      small gutters      --section vertical space between sections
+ */
+:root {
+  --pad: clamp(2.5rem, 8vw, 8rem);
+  --gap: clamp(1.5rem, 4vw, 2.5rem);
+  --section: clamp(5rem, 21vh, 12rem);
+  --pad-md: calc(var(--pad) * 2);
+}
+@media (max-width: 1200px) {
+  :root { --pad: 6vw; }
+}
+@media (max-width: 720px) {
+  :root { --section: 12vh; }
+}
+@media (max-width: 540px) {
+  :root {
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+    --section: max(2.5rem, 12vh);
+    --pad-md: var(--pad);
+  }
+}
+
+/*
  * Fluid base size (same scale as the reference site): 16px on small screens,
  * growing with the viewport up to 19px. Every rem-based size and spacing in
  * the site scales with it.
@@ -135,8 +160,8 @@ html.lenis body {
 @utility container-site {
   width: 100%;
   margin-inline: auto;
-  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
-  max-width: 110rem;
+  padding-inline: var(--pad);
+  max-width: 100rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -275,4 +300,45 @@ html.lenis body {
 }
 @utility animate-dot-3 {
   animation: dot-3 2s linear infinite;
+}
+
+/* ---------- Scroll reveals (see components/providers/ScrollReveals.tsx) ----------
+   `reveal-ready` is added by an inline script only when motion is allowed, so content is never
+   hidden for reduced-motion users or without JS. If the app never boots, a fail-safe shows it. */
+@keyframes reveal-failsafe {
+  to {
+    visibility: visible;
+  }
+}
+html.reveal-ready [data-reveal]:not([data-revealed]) {
+  visibility: hidden;
+}
+html.reveal-ready:not(.reveal-booted) [data-reveal]:not([data-revealed]) {
+  animation: reveal-failsafe 0s 3s forwards;
+}
+/* SplitText line masks: a little room so descenders aren't clipped. */
+.reveal-line-mask {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* ---------- Preloader (see components/providers/Preloader.tsx) ----------
+   Shown only while <html> has `preloading` (inline script, motion allowed). Scrolling is locked meanwhile.
+   Fail-safe: if JavaScript never boots, the panel gets out of the way after a few seconds. */
+.preloader {
+  display: none;
+}
+html.preloading .preloader {
+  display: flex;
+}
+html.preloading {
+  overflow: hidden;
+}
+@keyframes preloader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+html.preloading:not(.reveal-booted) .preloader {
+  animation: preloader-failsafe 0s 5s forwards;
 }

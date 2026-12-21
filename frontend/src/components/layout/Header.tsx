@@ -43,8 +43,9 @@ export function Header() {
   return (
     <>
       <header className={cn("absolute inset-x-0 top-0 z-40", light ? "text-white" : "text-ink")}>
-        <div className="container-site flex items-center justify-between py-7">
-          <TransitionLink href="/" className="group flex items-center gap-2 text-base" aria-label={`Code by ${site.shortName} — ${site.name}, home`}>
+        {/* Reference nav bar: half-gap padding on the bar plus half-gap inside each link; tighter left edge on phones. */}
+        <div className="flex items-center justify-between p-[calc(var(--gap)/2)] max-[540px]:py-[var(--gap)] max-[540px]:pl-[calc(var(--gap)*.33)] max-[540px]:pr-[calc(var(--gap)*.5)]">
+          <TransitionLink href="/" className="group flex h-[2.75em] items-center gap-2 px-[calc(var(--gap)/2)] text-base" aria-label={`Code by ${site.shortName} — ${site.name}, home`}>
             <span className="inline-block transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:rotate-[360deg]">©</span>
             <span className="relative flex overflow-hidden whitespace-nowrap">
               <span className="transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover:-translate-x-full">
@@ -67,7 +68,7 @@ export function Header() {
                   <TransitionLink
                     href={link.href}
                     aria-current={active ? "page" : undefined}
-                    className="group relative block px-4 py-3 text-base"
+                    className="group relative flex h-[2.75em] items-center px-[calc(var(--gap)/2)] text-base"
                   >
                     {link.label}
                     <span
@@ -84,7 +85,7 @@ export function Header() {
 
           <button
             type="button"
-            className="min-h-11 px-2 text-base md:hidden"
+            className="flex h-[2.75em] min-h-11 items-center px-[calc(var(--gap)/2)] text-base md:hidden"
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen(true)}

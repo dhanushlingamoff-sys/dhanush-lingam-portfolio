@@ -2,6 +2,7 @@
 
 import { useRef, type ElementType } from "react";
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap";
+import { afterPreloader, LIFT_DELAY } from "@/lib/preloader";
 
 type Props = {
   text: string;
@@ -21,16 +22,21 @@ export function SplitReveal({ text, as: Tag = "p", className, delay = 0 }: Props
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
-        gsap.from("[data-word]", {
-          yPercent: 110,
-          duration: 0.9,
-          ease: "power4.out",
-          stagger: 0.015,
-          delay,
-          scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
-        });
-      });
+      // On a first load, wait for the preloader to start lifting so the words rise as it uncovers them.
+      mm.add(MOTION_OK, (context) =>
+        afterPreloader((waited) =>
+          context.add(() => {
+            gsap.from("[data-word]", {
+              yPercent: 110,
+              duration: 0.9,
+              ease: "power4.out",
+              stagger: 0.015,
+              delay: delay + (waited ? LIFT_DELAY : 0),
+              scrollTrigger: { trigger: ref.current, start: "top 85%", once: true },
+            });
+          }),
+        ),
+      );
       return () => mm.revert();
     },
     { scope: ref },

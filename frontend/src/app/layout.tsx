@@ -6,6 +6,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import { PageTransition } from "@/components/providers/PageTransition";
+import { ScrollReveals } from "@/components/providers/ScrollReveals";
+import { Preloader } from "@/components/providers/Preloader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -67,8 +69,16 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
       <body className="font-sans">
+        {/* Before first paint, only when motion is allowed (no flash, no-JS safe): hide scroll-reveal targets and
+            show the preloader. The full greeting plays once per session; later loads get the short version. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(matchMedia('(prefers-reduced-motion: no-preference)').matches){var d=document.documentElement;d.classList.add('reveal-ready','preloading');try{if(sessionStorage.getItem('preloaded'))d.dataset.preloaderShort='';sessionStorage.setItem('preloaded','1')}catch(e){}}",
+          }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-dark focus:px-5 focus:py-3 focus:text-white"
@@ -76,10 +86,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SmoothScroll>
+          <Preloader />
           <PageTransition>
             <Header />
             <main id="main">{children}</main>
             <Footer />
+            <ScrollReveals />
           </PageTransition>
         </SmoothScroll>
         <script

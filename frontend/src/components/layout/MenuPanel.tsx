@@ -82,7 +82,7 @@ export function MenuPanel({ id, open, onClose, pathname }: Props) {
 
         <div
           className={cn(
-            "relative flex h-full flex-col justify-between overflow-y-auto px-[clamp(1.25rem,5vw,4.5rem)] pb-[calc(clamp(1.5rem,4vw,2.5rem)*1.25)] pt-[15vh] sm:pb-[10vh] transition-[translate] duration-[600ms] sm:min-w-[32rem] sm:px-[7.5vw]",
+            "relative flex h-full flex-col justify-between overflow-y-auto px-[var(--pad)] pb-[calc(var(--gap)*1.25)] pt-[15vh] sm:pb-[10vh] transition-[translate] duration-[600ms] sm:min-w-[32rem] sm:px-[7.5vw]",
             EASE,
             open ? "translate-x-0 delay-100 sm:delay-0" : "translate-x-[20vw] sm:translate-x-0",
           )}
@@ -90,7 +90,7 @@ export function MenuPanel({ id, open, onClose, pathname }: Props) {
           <div>
             <p className="mb-[3em] text-label text-white/50">Navigation</p>
             <div className="h-px w-full bg-white/20" />
-            <ul className="group/list -ml-[calc(clamp(1.5rem,4vw,2.5rem)/2)] flex flex-col items-start py-[3vh] max-sm:w-[calc(100%+clamp(1.5rem,4vw,2.5rem)/2)] sm:pb-0 sm:pt-[5vh]">
+            <ul className="group/list -ml-[calc(var(--gap)/2)] flex flex-col items-start py-[3vh] max-sm:w-[calc(100%+var(--gap)/2)] sm:pb-0 sm:pt-[5vh]">
               {allPages.map((page, i) => {
                 const active = page.href === "/" ? pathname === "/" : pathname.startsWith(page.href);
                 return (
@@ -108,12 +108,12 @@ export function MenuPanel({ id, open, onClose, pathname }: Props) {
                         href={page.href}
                         aria-current={active ? "page" : undefined}
                         onClick={onClose}
-                        className="group/link relative block px-[calc(clamp(1.5rem,4vw,2.5rem)/2)] text-menu leading-[1.4] [@media(max-height:680px)]:text-[3em] [@media(max-height:680px)]:leading-[1.25]"
+                        className="group/link relative block px-[calc(var(--gap)/2)] text-menu leading-[1.4] [@media(max-height:680px)]:text-[3em] [@media(max-height:680px)]:leading-[1.25]"
                       >
                         <span
                           aria-hidden="true"
                           className={cn(
-                            "absolute top-1/2 size-[calc(clamp(16px,1.2vw,19px)/1.5)] -translate-y-1/2 rounded-full bg-white transition-[scale] duration-300 max-sm:right-[0.4em] sm:-left-[calc(clamp(1.5rem,4vw,2.5rem)/4)] sm:size-[calc(clamp(16px,1.2vw,19px)/1.65)]",
+                            "absolute top-1/2 size-[calc(clamp(16px,1.2vw,19px)/1.5)] -translate-y-1/2 rounded-full bg-white transition-[scale] duration-300 max-sm:right-[0.4em] sm:-left-[calc(var(--gap)/4)] sm:size-[calc(clamp(16px,1.2vw,19px)/1.65)]",
                             // Hovering the list hides the current-page dot; only the hovered link shows one.
                             active ? "scale-100 group-hover/list:scale-0" : "scale-0",
                             "group-hover/link:!scale-100 group-focus-visible/link:!scale-100",
@@ -128,14 +128,14 @@ export function MenuPanel({ id, open, onClose, pathname }: Props) {
             </ul>
           </div>
 
-          <div className="mt-12 sm:-ml-[calc(clamp(1.5rem,4vw,2.5rem)/4)]">
-            <span className="mb-[calc(clamp(5rem,21vh,12rem)/3)] block h-px w-full bg-white/20 sm:hidden" />
-            <p className="mb-[1em] text-label text-white/50 sm:pl-[calc(clamp(1.5rem,4vw,2.5rem)/3)]">Socials</p>
-            <ul className="group/socials flex flex-wrap max-sm:-ml-[calc(clamp(1.5rem,4vw,2.5rem)/3)]">
+          <div className="mt-12 sm:-ml-[calc(var(--gap)/4)]">
+            <span className="mb-[calc(var(--section)/3)] block h-px w-full bg-white/20 sm:hidden" />
+            <p className="mb-[1em] text-label text-white/50 sm:pl-[calc(var(--gap)/3)]">Socials</p>
+            <ul className="group/socials flex flex-wrap max-sm:-ml-[calc(var(--gap)/3)]">
               {site.socials.map((s) => (
                 <li key={s.label}>
                   <Magnetic strength={0.2}>
-                    <a href={s.href} target="_blank" rel="noreferrer" className="group/social relative mx-[calc(clamp(1.5rem,4vw,2.5rem)/3)] flex h-[2.25em] items-center">
+                    <a href={s.href} target="_blank" rel="noreferrer" className="group/social relative mx-[calc(var(--gap)/3)] flex h-[2.25em] items-center">
                       {s.label}
                       <span
                         aria-hidden="true"

@@ -34,6 +34,8 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     lenisRef.current = instance;
+    // Hold still while the preloader covers the page (it calls start() when it lifts).
+    if (document.documentElement.classList.contains("preloading")) instance.stop();
 
     return () => {
       gsap.ticker.remove(tick);

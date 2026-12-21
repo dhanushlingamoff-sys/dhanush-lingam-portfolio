@@ -13,9 +13,9 @@ import { TransitionLink } from "@/components/ui/TransitionLink";
 import { ProjectTile } from "@/components/work/ProjectTile";
 import { LocalTime } from "./LocalTime";
 
-const SECTION = "clamp(5rem,21vh,12rem)";
-const GAP = "clamp(1.5rem,4vw,2.5rem)";
-const MEDIUM = "mx-auto w-full max-w-[110rem] px-[clamp(1.25rem,5vw,4.5rem)] lg:px-[clamp(2.5rem,10vw,9rem)]";
+const SECTION = "var(--section)";
+const GAP = "var(--gap)";
+const MEDIUM = "mx-auto w-full max-w-[100rem] px-[var(--pad-md)]";
 
 /** Text link whose underline grows in from the left on hover. */
 function UnderlineLink({ href, children, external }: { href: string; children: ReactNode; external?: boolean }) {
@@ -39,16 +39,16 @@ function UnderlineLink({ href, children, external }: { href: string; children: R
 export function FooterBar({ tight = false, className }: { tight?: boolean; className?: string }) {
   return (
     <div
-      style={{ ["--gap" as string]: GAP }}
+     
       className={cn(
         "flex flex-col sm:flex-row sm:justify-between",
         "sm:pb-[calc(var(--gap)/1.75)] sm:pl-[var(--gap)] sm:pr-[calc(var(--gap)/1.33)]",
-        tight ? "sm:pt-0" : "sm:pt-[calc(clamp(5rem,21vh,12rem)/1.3)]",
+        tight ? "sm:pt-0" : "sm:pt-[calc(var(--section)/1.3)]",
         "max-sm:pb-[calc(var(--gap)/1.75)] max-sm:pt-[5vh]",
         className,
       )}
     >
-      <div className="flex max-sm:order-2 max-sm:px-[clamp(1.25rem,5vw,4.5rem)] max-sm:pb-[calc(var(--gap)*0.75)]">
+      <div className="flex max-sm:order-2 max-sm:px-[var(--pad)] max-sm:pb-[calc(var(--gap)*0.75)]">
         <div className="pr-[var(--gap)]">
           <p className="mb-[1.5em] text-label text-white/50">Version</p>
           <p className="text-[0.85em] max-sm:text-base">{site.edition} © Edition</p>
@@ -61,7 +61,7 @@ export function FooterBar({ tight = false, className }: { tight?: boolean; class
         </div>
       </div>
 
-      <div className="max-sm:order-1 max-sm:px-[calc(clamp(1.25rem,5vw,4.5rem)-var(--gap)*0.333)] max-sm:pb-[calc(clamp(5rem,21vh,12rem)/3)]">
+      <div className="max-sm:order-1 max-sm:px-[calc(var(--pad)-var(--gap)*0.333)] max-sm:pb-[calc(var(--section)/3)]">
         <p className="mb-[1em] pl-[calc(var(--gap)*0.5)] text-label text-white/50">Socials</p>
         <ul className="flex flex-wrap text-[0.85em] max-sm:text-base">
           {site.socials.map((s) => (
@@ -105,9 +105,14 @@ export function Footer() {
       const mm = gsap.matchMedia();
       mm.add(MOTION_OK, () => {
         const scrollTrigger = { trigger: ref.current, start: "top bottom", end: "bottom bottom", scrub: true };
-        gsap.fromTo("[data-footer-inner]", { yPercent: -30 }, { yPercent: 0, ease: "none", scrollTrigger });
-        gsap.fromTo("[data-footer-curve]", { height: "10vh" }, { height: 0, ease: "none", scrollTrigger });
-        gsap.fromTo("[data-footer-btn]", { x: "-8vw" }, { x: 0, ease: "none", scrollTrigger });
+        // Not every footer variant has every part (the case-study footer has no round button): skip missing ones.
+        const scrub = (selector: string, from: gsap.TweenVars, to: gsap.TweenVars) => {
+          const targets = ref.current?.querySelectorAll(selector);
+          if (targets?.length) gsap.fromTo(targets, from, { ...to, ease: "none", scrollTrigger });
+        };
+        scrub("[data-footer-inner]", { yPercent: -30 }, { yPercent: 0 });
+        scrub("[data-footer-curve]", { height: "10vh" }, { height: 0 });
+        scrub("[data-footer-btn]", { x: "-8vw" }, { x: 0 });
       });
       return () => mm.revert();
     },
@@ -149,10 +154,10 @@ function DefaultFooterContent() {
     <>
       <div className={MEDIUM} style={{ paddingTop: SECTION }}>
         {/* Heading + arrow */}
-        <div className="relative max-[720px]:pb-[calc(clamp(5rem,21vh,12rem)*.75)]" style={{ paddingBottom: `calc(${SECTION} / 2)` }}>
+        <div className="relative max-[720px]:pb-[calc(var(--section)*.75)]" style={{ paddingBottom: `calc(${SECTION} / 2)` }}>
           <svg
             viewBox="0 0 14 14"
-            className="absolute bottom-[calc(clamp(1.5rem,4vw,2.5rem)*1.5)] right-0 w-[0.9em] max-[720px]:bottom-[1em]"
+            className="absolute bottom-[calc(var(--gap)*1.5)] right-0 w-[0.9em] max-[720px]:bottom-[1em]"
             fill="none"
             stroke="currentColor"
             strokeWidth="1.5"
@@ -170,7 +175,7 @@ function DefaultFooterContent() {
         </div>
 
         {/* Line with the round button hanging off it */}
-        <div className="relative pb-[calc(clamp(5rem,21vh,12rem)*.475)] max-[900px]:pb-[calc(clamp(5rem,21vh,12rem)*.75)] max-[720px]:pb-[calc(clamp(5rem,21vh,12rem)*1.25)]">
+        <div className="relative pb-[calc(var(--section)*.475)] max-[900px]:pb-[calc(var(--section)*.75)] max-[720px]:pb-[calc(var(--section)*1.25)]">
           <span className="block h-px w-full bg-white/20" />
           <div className="absolute right-0 top-0 z-20 -translate-x-1/2 -translate-y-1/2 max-[720px]:-translate-x-[20%]">
             <div data-footer-btn>
@@ -182,7 +187,7 @@ function DefaultFooterContent() {
         </div>
 
         {/* Email / phone pills */}
-        <div className="flex gap-[0.5em] max-[720px]:flex-col max-[720px]:gap-[0.75em] max-[720px]:pb-[calc(clamp(5rem,21vh,12rem)/5)]">
+        <div className="flex gap-[0.5em] max-[720px]:flex-col max-[720px]:gap-[0.75em] max-[720px]:pb-[calc(var(--section)/5)]">
           <PillButton href={`mailto:${site.email}`} onDark className="max-[720px]:w-full max-[720px]:justify-center">
             {site.email}
           </PillButton>
@@ -198,7 +203,7 @@ function DefaultFooterContent() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[110rem]">
+      <div className="mx-auto w-full max-w-[100rem]">
         <FooterBar />
       </div>
     </>
@@ -233,15 +238,15 @@ function CaseFooterContent({ next, total }: { next: NonNullable<ReturnType<typeo
 
         <span className="block h-px w-full bg-white/20" />
 
-        <div className="flex justify-center max-[720px]:pb-[clamp(5rem,21vh,12rem)]" style={{ paddingTop: GAP }}>
+        <div className="flex justify-center max-[720px]:pb-[var(--section)]" style={{ paddingTop: GAP }}>
           <PillButton href="/work" onDark>
             All work <sup className="text-[0.7em] opacity-60">{total}</sup>
           </PillButton>
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[110rem]">
-        <FooterBar className="sm:!pt-[calc(clamp(5rem,21vh,12rem)/1.9)]" />
+      <div className="mx-auto w-full max-w-[100rem]">
+        <FooterBar className="sm:!pt-[calc(var(--section)/1.9)]" />
       </div>
     </>
   );

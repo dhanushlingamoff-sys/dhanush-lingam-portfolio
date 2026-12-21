@@ -5,10 +5,16 @@ import { useRef } from "react";
 import { site } from "@/content/site";
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { Globe } from "@/components/about/Globe";
+import { afterPreloader, LIFT_DELAY } from "@/lib/preloader";
 
 /**
  * Hero modelled on the reference: portrait, location "hanger" with globe, role, and a huge name
  * marquee that speeds up and flips direction with scrolling.
+ *
+ * Entrance (as the preloader lifts, or after the page curtain): the portrait rises and settles from a
+ * slight zoom, the name rises out of its mask, the side texts fade up.
+ * Scroll: the portrait sinks slower than the page and shrinks a little, the texts leave faster, and the
+ * whole hero dims as it goes, so the layers separate in depth.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
@@ -17,7 +23,7 @@ export function Hero() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add(MOTION_OK, () => {
+      mm.add(MOTION_OK, (context) => {
         // Marquee driven by the GSAP ticker so it can reverse smoothly.
         let x = 0;
         let direction = -1;
@@ -39,15 +45,31 @@ export function Hero() {
           },
         });
 
-        // Intro + gentle parallax on scroll.
-        gsap.from("[data-hero-in]", { y: 40, opacity: 0, duration: 1.2, ease: "power4.out", stagger: 0.08, delay: 0.2 });
-        gsap.to("[data-hero-photo]", {
-          yPercent: 12,
-          ease: "none",
-          scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
-        });
+        // Scroll: one scrubbed timeline across the hero's height.
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: { trigger: ref.current, start: "top top", end: "bottom top", scrub: true },
+          })
+          .to("[data-hero-photo]", { yPercent: 18, scale: 0.9, transformOrigin: "50% 100%" }, 0)
+          .to("[data-hero-dim]", { opacity: 0.45 }, 0)
+          .to("[data-hero-marquee]", { y: "-8vh" }, 0)
+          .to("[data-hero-role]", { y: "-12vh", opacity: 0 }, 0)
+          .to("[data-hero-hanger]", { y: "-12vh", opacity: 0 }, 0);
+
+        // Entrance: after the preloader, after the page curtain on a client navigation, or right away.
+        const firstLoad = !document.documentElement.dataset.revealRoute;
+        const cancelIntro = afterPreloader((waited) =>
+          context.add(() => {
+            const d = waited ? LIFT_DELAY : firstLoad ? 0.15 : 0.85;
+            gsap.from("[data-hero-photo-in]", { yPercent: 10, scale: 1.08, duration: 1.8, ease: "expo.out", delay: d - 0.15 });
+            gsap.from(trackRef.current, { yPercent: 105, duration: 1.4, ease: "expo.out", delay: d });
+            gsap.from("[data-hero-in]", { y: 40, opacity: 0, duration: 1.2, ease: "power4.out", stagger: 0.08, delay: d + 0.1 });
+          }),
+        );
 
         return () => {
+          cancelIntro();
           gsap.ticker.remove(tick);
           st.kill();
         };
@@ -60,32 +82,36 @@ export function Hero() {
   return (
     <section
       ref={ref}
-      className="relative flex min-h-[115vh] items-center overflow-hidden bg-hero text-white max-[720px]:min-h-[110svh] max-[720px]:items-end max-[720px]:py-[calc(clamp(1.5rem,4vw,2.5rem)*2)]"
+      className="relative flex min-h-[115vh] items-center overflow-hidden bg-hero text-white max-[720px]:min-h-[110svh] max-[720px]:items-end max-[720px]:py-[calc(var(--gap)*2)]"
     >
       {/* Cut-out portrait standing on the bottom edge of the first screen */}
-      <div data-hero-photo className="absolute inset-x-0 top-0 h-[100svh]">
-        {site.photo ? (
-          <Image
-            src={site.photo}
-            alt={`Portrait of ${site.name}`}
-            width={866}
-            height={1628}
-            quality={90}
-            priority
-            sizes="(min-width: 768px) 55vh, 60vw"
-            /* Sized so the figure matches the earlier framing: top of the head at 12%, waistline at ~99% of the screen. */
-            className="absolute -bottom-[12.5%] left-1/2 h-[100.5%] w-auto max-w-none -translate-x-1/2 select-none"
-          />
-        ) : null}
+      <div data-hero-photo className="absolute inset-x-0 top-0 h-[100svh] will-change-transform">
+        <div data-hero-photo-in className="absolute inset-0">
+          {site.photo ? (
+            <Image
+              src={site.photo}
+              alt={`Portrait of ${site.name}`}
+              width={866}
+              height={1628}
+              quality={90}
+              priority
+              sizes="(min-width: 768px) 55vh, 60vw"
+              /* Sized so the figure matches the earlier framing: top of the head at 12%, waistline at ~99% of the screen. */
+              className="absolute -bottom-[12.5%] left-1/2 h-[100.5%] w-auto max-w-none -translate-x-1/2 select-none"
+            />
+          ) : null}
+        </div>
       </div>
+      {/* Darkens as the hero scrolls away */}
+      <div data-hero-dim aria-hidden="true" className="pointer-events-none absolute inset-0 bg-dark opacity-0" />
 
       {/* "Hanger": dark tab from the left edge with the globe in its round cut-out */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]">
+      <div data-hero-hanger aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[100svh]">
         <div data-hero-in className="absolute left-0 top-1/2 -translate-y-1/2 max-[720px]:hidden">
           <svg viewBox="0 0 300 120" className="block h-[6em] w-auto fill-dark" fillRule="evenodd">
             <path d="M239.6 0a60 60 0 0 1 0 120H0V0h239.6Zm0 18.8a41.2 41.2 0 1 0 0 82.4 41.2 41.2 0 0 0 0-82.4Z" />
           </svg>
-          <p className="absolute top-1/2 -translate-y-1/2 pl-[clamp(1.5rem,4vw,2.5rem)] pr-[5em] leading-[1.2]">
+          <p className="absolute top-1/2 -translate-y-1/2 pl-[var(--gap)] pr-[5em] leading-[1.2]">
             <span className="block">Located</span>
             <span className="block">in Tamil Nadu,</span>
             <span className="block">India</span>
@@ -102,7 +128,7 @@ export function Hero() {
       <p className="sr-only">Located in {site.location}</p>
 
       {/* Role: right side, with an arrow above */}
-      <div className="container-site relative z-[1] flex justify-end pb-[15vh] max-[720px]:justify-start max-[720px]:pb-[9svh]">
+      <div data-hero-role className="container-site relative z-[1] flex justify-end pb-[15vh] max-[720px]:justify-start max-[720px]:pb-[9svh]">
         <div data-hero-in className="relative">
           <svg
             viewBox="0 0 14 14"
@@ -124,7 +150,8 @@ export function Hero() {
 
       {/* Name marquee */}
       <div
-        className="absolute inset-x-0 bottom-[15vh] overflow-hidden pb-[calc(clamp(1.5rem,4vw,2.5rem)*1.25)] max-[720px]:bottom-[33svh]"
+        data-hero-marquee
+        className="absolute inset-x-0 bottom-[15vh] overflow-hidden pb-[calc(var(--gap)*1.25)] max-[720px]:bottom-[33svh]"
         aria-hidden="true"
       >
         <div ref={trackRef} className="flex w-max whitespace-nowrap">
