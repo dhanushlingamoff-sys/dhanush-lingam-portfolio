@@ -11,7 +11,10 @@ export const site = {
   timeZoneLabel: "IST",
   edition: "2026",
 
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // Set NEXT_PUBLIC_SITE_URL in Vercel. Fallbacks: the free Vercel address in production, localhost elsewhere.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_ENV === "production" ? "https://dhanushlingam.vercel.app" : "http://localhost:3000"),
 
   description:
     "Junior Backend Developer from Tamil Nadu, India, building and maintaining production web applications with PHP, Laravel and MySQL — payments, integrations and performance-tuned websites.",
