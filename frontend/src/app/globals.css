@@ -1,25 +1,278 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/*
+ * Design tokens — light, Dennis-inspired theme.
+ * Every colour/font used in components comes from here, so the whole
+ * look can be changed in one place.
+ */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Surfaces */
+  --color-paper: #ffffff;
+  --color-paper-2: #f4f4f2;
+  --color-hero: #8c8f93;
+  --color-dark: #16171a;
+  --color-dark-2: #202125;
+
+  /* Text */
+  --color-ink: #18191c;
+  --color-muted: #6c6e74; /* 5.1:1 on white */
+  --color-muted-dark: #9a9ca2; /* 6.4:1 on --color-dark */
+
+  /* Lines */
+  --color-line: #d7d7d8; /* rgba(28,29,32,.175) on white, like the reference */
+  --color-tile: #e9eaeb;
+  --color-line-dark: #2e3035;
+
+  /* Single accent */
+  --color-accent: #3b5bff;
+  --color-accent-hover: #2c49e6;
+
+  /* Fonts (loaded with next/font in layout.tsx) */
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+}
+
+/*
+ * Fluid base size (same scale as the reference site): 16px on small screens,
+ * growing with the viewport up to 19px. Every rem-based size and spacing in
+ * the site scales with it.
+ */
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: clamp(16px, 1.2vw, 19px);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-weight: 450;
+  line-height: 1.6;
+}
+
+/* Lenis smooth scroll — recommended base styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/*
+ * Type scale (matches the reference site; 1rem = fluid base above).
+ */
+/* Case-study title */
+@utility text-display-xl {
+  font-size: clamp(3.25rem, 7vw, 8rem);
+  line-height: 1.065;
+  letter-spacing: -0.03em;
+}
+/* Page titles, "Let's work together" */
+@utility text-display {
+  font-size: calc(clamp(3.25rem, 7vw, 8rem) * 0.875);
+  line-height: 1.065;
+  letter-spacing: -0.03em;
+}
+/* Big work-list titles */
+@utility text-work {
+  font-size: calc(clamp(3.25rem, 7vw, 8rem) * 0.75);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+/* Menu links */
+@utility text-menu {
+  font-size: calc(clamp(3.25rem, 5vw, 4rem) * 0.875);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+/* Section headings */
+@utility text-headline {
+  font-size: calc(clamp(3.25rem, 5vw, 4.5rem) * 0.75);
+  line-height: 1.065;
+  letter-spacing: -0.02em;
+}
+/* Hero role, intro statement, sub-headings */
+@utility text-lead {
+  font-size: clamp(1.55rem, 2.3vw, 2.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+/* Hero name marquee */
+@utility text-marquee {
+  font-size: max(9rem, 15vw);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+/* Small section labels ("Recent work", "Version"…) */
+@utility text-label {
+  font-size: 0.6rem;
+  line-height: 1.065;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+@utility container-site {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 4.5rem);
+  max-width: 110rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Work page: list/grid and filter changes fade back in from below (reference "grid-fade"). */
+@keyframes work-fade-in {
+  from {
+    opacity: 0;
+    translate: 0 5em;
+  }
+  40% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@utility animate-work-in {
+  animation: work-fade-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* About: blue ball that pulses red on hover */
+@keyframes ball-pulse {
+  0%,
+  100% {
+    background: var(--color-accent);
+  }
+  50% {
+    background: #ff4444;
+  }
+}
+@utility animate-ball-pulse {
+  animation: ball-pulse 6s ease-in-out infinite;
+}
+
+/* Wire-frame globe: a tilted sphere whose meridians sweep across */
+@keyframes globe-tilt {
+  0%,
+  100% {
+    rotate: 15deg;
+  }
+  50% {
+    rotate: -15deg;
+  }
+}
+@keyframes globe-meridian {
+  0% {
+    border-radius: 50%;
+    box-shadow: inset 0.1em 0 0 0.08em #fff;
+    width: 100%;
+    background: transparent;
+  }
+  49% {
+    border-radius: 50%;
+    box-shadow: inset 0.1em 0 0 0.08em #fff;
+    background: transparent;
+  }
+  50% {
+    border-radius: 0;
+    width: 0.175em;
+    background: #fff;
+  }
+  51% {
+    border-radius: 50%;
+    box-shadow: inset -0.1em 0 0 0.08em #fff;
+    background: transparent;
+  }
+  100% {
+    border-radius: 50%;
+    box-shadow: inset -0.1em 0 0 0.08em #fff;
+    width: 100%;
+  }
+}
+@utility animate-globe-tilt {
+  animation: globe-tilt 5.4s cubic-bezier(0.35, 0, 0.65, 1) infinite;
+}
+@utility animate-globe-meridian {
+  animation: globe-meridian 2.7s linear infinite;
+}
+
+/* "…" dots that appear one after another */
+@keyframes dot-1 {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  30%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dot-2 {
+  0%,
+  35% {
+    opacity: 0;
+  }
+  45%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dot-3 {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  60%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@utility animate-dot-1 {
+  animation: dot-1 2s linear infinite;
+}
+@utility animate-dot-2 {
+  animation: dot-2 2s linear infinite;
+}
+@utility animate-dot-3 {
+  animation: dot-3 2s linear infinite;
 }

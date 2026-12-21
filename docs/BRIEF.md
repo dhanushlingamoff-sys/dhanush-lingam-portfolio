@@ -522,6 +522,9 @@ Wait for my approval of the design direction before proceeding with implementati
 
   Repo layout: `frontend/` (Next.js), `backend/` (Express; `app.ts` exports the app for Vercel, `server.ts` with `app.listen()` for local/other hosts), `docs/`. Render free tier rejected (15-min sleep, 30–50 s cold starts). Express stays portable to Hostinger/Railway later.
 
+- **Visual + structure (2026-12-20):** user chose a Dennis-style **light theme** (white pages, near-black sections, single blue accent #3B5BFF, Geist font) and to replicate his page structure/interactions with original code and content. **No preloader.** User will supply a portrait photo (`site.photo` in `frontend/src/content/site.ts`). Additional sections (skills, technical highlights, GitHub) come later.
+- **Work split:** Claude builds `frontend/`; the user builds `backend/` with guidance. Contract: `docs/API_CONTRACT.md`.
+
 ### Decisions pending
 - **Fitness Savage Mushroom:** featured project vs. short "Other work" mention.
 
