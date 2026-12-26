@@ -1,0 +1,25 @@
+// Database structure. After changing it, run: npm run db:migrate
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// One row per message sent through the contact form.
+model ContactMessage {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  name      String   @db.VarChar(100)
+  email     String   @db.VarChar(254)
+  company   String   @default("") @db.VarChar(120)
+  subject   String   @default("") @db.VarChar(120)
+  message   String   @db.Text
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  // Set once the notification email has been sent; null means not emailed (yet).
+  emailedAt DateTime? @map("emailed_at") @db.Timestamptz(3)
+  
+  @@map("contact_messages")
+}

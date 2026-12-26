@@ -39,7 +39,6 @@ function UnderlineLink({ href, children, external }: { href: string; children: R
 export function FooterBar({ tight = false, className }: { tight?: boolean; className?: string }) {
   return (
     <div
-     
       className={cn(
         "flex flex-col sm:flex-row sm:justify-between",
         "sm:pb-[calc(var(--gap)/1.75)] sm:pl-[var(--gap)] sm:pr-[calc(var(--gap)/1.33)]",
@@ -97,6 +96,15 @@ function InlineAvatar() {
  */
 export function Footer() {
   const pathname = usePathname();
+
+  // The contact page has its own footer bar. Return before any animation hook runs, so GSAP is
+  // never set up without an element to work in.
+  if (pathname === "/contact") return null;
+
+  return <SiteFooter pathname={pathname} />;
+}
+
+function SiteFooter({ pathname }: { pathname: string }) {
   const ref = useRef<HTMLElement>(null);
 
   useGSAP(
@@ -118,8 +126,6 @@ export function Footer() {
     },
     { scope: ref, dependencies: [pathname] },
   );
-
-  if (pathname === "/contact") return null;
 
   // Case study pages end with a "Next case" link instead of the call to action.
   const caseSlug = /^\/work\/([^/]+)\/?$/.exec(pathname)?.[1];
