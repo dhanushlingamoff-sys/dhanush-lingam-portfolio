@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 /**
  * The project's visual, filling whatever box the caller gives it (tiles, hover preview,
  * case-study main image, next-case footer). In order of preference:
- * 1. `cover` screenshot, framed on the project colour;
+ * 1. `cover` screenshot, framed on the project colour (or edge to edge, if it's `styled`);
  * 2. `flow` diagram, as a compact chain of steps (backend-only work);
  * 3. the title on the project colour (placeholder).
  * Sizes use container units, so it looks the same in a small square and a wide banner.
@@ -38,6 +38,19 @@ export function ProjectTile({
             />
           </div>
         </div>
+      ) : project.cover?.styled ? (
+        /* Already designed with its own frame and background: no second frame. The whole image always shows
+           (boxes are often square); a blurred copy of it fills the leftover space. Same URL, so one download. */
+        <>
+          <Image src={project.cover.src} alt="" fill sizes="(min-width: 1000px) 70vw, 100vw" className="scale-125 object-cover opacity-50 blur-2xl" />
+          <Image
+            src={project.cover.src}
+            alt={project.cover.alt}
+            fill
+            sizes="(min-width: 1000px) 70vw, 100vw"
+            className="object-contain"
+          />
+        </>
       ) : project.cover ? (
         <div className="relative aspect-[16/10] w-[min(80cqw,calc(78cqh*1.6))] overflow-hidden rounded-[max(4px,0.8cqmin)] shadow-[0_2cqmin_6cqmin_rgba(0,0,0,0.3)]">
           <Image

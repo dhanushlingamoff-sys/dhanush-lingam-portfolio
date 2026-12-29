@@ -1,16 +1,24 @@
 /**
- * Project content. Facts here come from docs/BRIEF.md only —
+ * Project content. Facts here come from docs/BRIEF.md and the resume (Dec 2026) only —
  * no invented metrics, clients or outcomes.
  */
 
-export type ProjectCategory = "backend" | "frontend" | "performance";
+/** Main backend framework of the project (the Work page filters). */
+export type ProjectCategory = "laravel" | "node";
 
 /**
  * A screenshot in /public/images/work/<slug>/. Only use screenshots of public pages,
  * with the client's / employer's approval. Desktop: 2880 × 1800 (1440 × 900 at 2×).
  * Mobile: 780 × 1688 (390 × 844 at 2×).
  */
-export type Screenshot = { src: string; alt: string; width: number; height: number };
+export type Screenshot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** The image is already a finished design (own frame and background): show it edge to edge, without the site's frame. */
+  styled?: boolean;
+};
 
 /**
  * A simplified sequence diagram for backend work that has no UI to show.
@@ -58,67 +66,62 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "vetora-solutions",
-    // TODO(Dhanush): TEMPORARY screenshots of the public site, not yet approved. Replace with approved images before deploy.
-    cover: { src: "/images/work/vetora-solutions/temp-desktop.webp", alt: "Vetora Solutions home page on desktop", width: 2880, height: 1800 },
-    gallery: [{ src: "/images/work/vetora-solutions/temp-mobile.webp", alt: "Vetora Solutions home page on mobile", width: 780, height: 1688, device: "mobile" }],
+    cover: { src: "/images/work/vetora-solutions/vetora-showcase.webp", alt: "Vetora Solutions home page in a browser window", width: 2880, height: 1800, styled: true },
     title: "Vetora Solutions",
-    service: "Performance & Development",
-    category: ["performance", "backend"],
-    type: "IT services website · Australia",
+    service: "Backend & Integrations",
+    category: ["laravel"],
+    type: "Technology services website · Australia",
     location: "Australia",
     year: "2026",
     url: "https://vetora.au/",
     tone: "#2f3a4a",
     summary:
-      "Business and technology service website for an Australian IT services company, where I worked on development, integrations and a sustained round of performance and technical-SEO work.",
-    role: "Development, performance optimisation, technical SEO",
-    stack: ["PHP", "Laravel", "Blade", "JavaScript", "MySQL", "Bootstrap", "GSAP", "Lenis", "WordPress"],
+      "Business website for an Australian technology services company, where I maintained the Laravel lead-capture backend, its integrations and the deployments.",
+    role: "Backend development, integrations, deployment",
+    stack: ["PHP", "Laravel", "MySQL", "WordPress REST API", "reCAPTCHA", "SMTP", "Git"],
     contributions: [
-      "Developed and maintained business and technology service pages.",
-      "Worked on contact form processing and email integrations.",
-      "Integrated Google Analytics and Google Tag Manager, including tracking for successful form submissions.",
-      "Optimised loading speed and Core Web Vitals across multiple pages, tested with PageSpeed Insights.",
-      "Reduced render-blocking resources and implemented critical CSS.",
-      "Optimised font loading, JavaScript execution, image loading and third-party scripts.",
-      "Tuned smooth scrolling and animations so they stay smooth without hurting performance.",
-      "Ran technical SEO audits and improvements; maintained the WordPress blog.",
+      "Maintained the Laravel lead-capture workflows, with server-side validation.",
+      "Added reCAPTCHA verification and SMTP email notifications for new leads.",
+      "Integrated the WordPress REST API, with caching and fallback handling.",
+      "Managed Git-based deployment over SSH and the hosting configuration.",
+      "Made server-side security improvements.",
     ],
     challenges: [
       {
-        problem: "Animation-heavy pages competing with fast first paint.",
+        problem: "Blog content lives in WordPress, but the website runs on Laravel.",
         approach:
-          "Deferred non-critical scripts, inlined critical CSS and kept smooth-scroll and GSAP work from blocking the main thread.",
+          "Pulled the content through the WordPress REST API, cached the responses and added fallback handling for when WordPress doesn't respond.",
       },
       {
-        problem: "Third-party tags (analytics, tag manager) adding weight to every page.",
-        approach: "Loaded third-party scripts after the main content and tracked only meaningful events such as successful form submissions.",
+        problem: "Lead forms attract spam.",
+        approach: "Validated every submission on the server and verified reCAPTCHA before sending the SMTP notification.",
       },
     ],
-    learnings: [
-      "Performance is a set of small, measurable decisions — fonts, images, scripts — not a single fix.",
-      "Measure page by page; the slowest template usually isn't the home page.",
-    ],
+    learnings: ["An external API is a dependency that can fail: cache what you can and plan the fallback."],
     hasCaseStudy: true,
   },
   {
     slug: "matrimony-project",
     title: "Matrimony Project",
     service: "Payment integration",
-    category: ["backend"],
+    category: ["node"],
     type: "Mobile app backend · Client project",
     location: "India",
     year: "2026",
     // url: TODO(Dhanush): Play Store / App Store link, if public
-    tone: "#3d3450",
+    // Beige, to match the showcase image's background.
+    tone: "#ebdcd0",
+    // Main image only; the payment diagram (flow) still shows further down the case study.
+    cover: { src: "/images/work/matrimony-project/matrimony-showcase.webp", alt: "Concept illustration of a matrimony app on a phone and a tablet", width: 1586, height: 992, styled: true },
     summary:
-      "Payment integration for a client's matrimony mobile app: the Node.js and Express backend that takes a user from choosing a premium plan to a verified Razorpay payment and an active subscription.",
-    role: "Backend development, payment integration",
-    stack: ["Node.js", "Express.js", "PostgreSQL", "Razorpay"],
+      "Backend work on a client's matrimony mobile app, built with Node.js, Express and PostgreSQL. I contributed to parts of the Razorpay payment integration, REST API troubleshooting and deployment.",
+    role: "Backend development, payment integration, troubleshooting",
+    stack: ["Node.js", "Express.js", "PostgreSQL", "Razorpay", "AWS"],
     contributions: [
-      "Built the payment order API that creates Razorpay orders when a user buys a premium plan.",
-      "Verified payments on the server using Razorpay signature verification and webhooks.",
-      "Activated the user's premium plan automatically once a payment was confirmed.",
-      "Saved payment transactions in PostgreSQL.",
+      "Contributed to backend development with Node.js, Express.js and PostgreSQL, supporting REST API integrations and business logic.",
+      "Worked on parts of the Razorpay payment gateway integration for premium plans.",
+      "Diagnosed REST API issues to keep transaction processing reliable.",
+      "Assisted with AWS deployment workflows, backend troubleshooting and production issue resolution.",
     ],
     flow: {
       title: "How a premium payment works",
@@ -130,132 +133,88 @@ export const projects: Project[] = [
       ],
       steps: [
         { from: 0, to: 1, label: "User chooses a premium plan" },
-        { from: 1, to: 2, label: "Create order" },
-        { from: 1, to: 0, label: "Return order details" },
+        { from: 1, to: 2, label: "Create payment order" },
         { from: 0, to: 2, label: "User pays in Razorpay checkout" },
-        { from: 0, to: 1, label: "Send payment ID + signature" },
-        { from: 1, to: 1, label: "Verify signature" },
-        { from: 2, to: 1, label: "Webhook: payment confirmed" },
+        { from: 2, to: 1, label: "Payment confirmed" },
         { from: 1, to: 3, label: "Save transaction" },
         { from: 1, to: 3, label: "Activate premium plan" },
       ],
-      highlights: ["Premium plan", "Razorpay order", "Payment", "Signature verified", "Premium active"],
-      note: "Simplified view of the backend I built. No client name, data or code is shown.",
+      highlights: ["Premium plan", "Razorpay order", "Payment", "Premium active"],
+      note: "Simplified view of the app's payment flow. I worked on parts of the backend integration and API troubleshooting, not the whole flow. No client name, data or code is shown.",
     },
     hasCaseStudy: true,
   },
   {
     slug: "trionova-innovations",
-    // TODO(Dhanush): TEMPORARY screenshots of the public site, not yet approved. Replace with approved images before deploy.
-    cover: { src: "/images/work/trionova-innovations/temp-desktop.webp", alt: "Trionova Innovations home page on desktop", width: 2880, height: 1800 },
-    gallery: [{ src: "/images/work/trionova-innovations/temp-mobile.webp", alt: "Trionova Innovations home page on mobile", width: 780, height: 1688, device: "mobile" }],
+    cover: { src: "/images/work/trionova-innovations/trionova-showcase.webp", alt: "Trionova Innovations home page and introduction section in browser windows", width: 2880, height: 1800, styled: true },
     title: "Trionova Innovations",
-    service: "Development & Integrations",
-    category: ["backend", "performance"],
+    service: "Backend & Deployment",
+    category: ["laravel"],
     type: "Corporate IT services website",
     location: "India",
     year: "2026",
     url: "https://trionova.in/",
-    tone: "#3a3f8f",
+    // Light, to match the showcase image's background (shows around it in square boxes).
+    tone: "#dde6f1",
     summary:
-      "Corporate website for an IT services company. I developed and maintained backend features, fixed enquiry delivery, and handled updates, SEO and deployment.",
-    role: "Backend development, integrations, maintenance, deployment",
-    stack: ["PHP", "Laravel", "Blade", "JavaScript", "MySQL", "Vite", "Bootstrap", "GSAP", "WordPress"],
+      "Corporate website for an IT services company, where I built the newsletter backend and managed the routing, server configuration and production deployments.",
+    role: "Backend development, integrations, deployment",
+    stack: ["PHP", "Laravel", "MySQL", "Brevo Email API", "Git", "Hostinger"],
     contributions: [
-      "Developed and maintained the corporate website and its service pages.",
-      "Resolved contact form submission issues.",
-      "Integrated Microsoft email services for website enquiries.",
-      "Implemented and maintained backend functionality.",
-      "Performed technical SEO improvements and optimised loading performance.",
-      "Resolved production issues and maintained the WordPress blog.",
-      "Handled website updates and deployment.",
+      "Developed a Laravel newsletter endpoint with the Brevo Email API, sending subscriber confirmations and admin notifications.",
+      "Protected the endpoint with a honeypot, encrypted timestamps and rate limiting.",
+      "Implemented duplicate submission prevention.",
+      "Managed Laravel routing and the server configuration.",
+      "Handled production deployment with Git, GitHub, SSH and Hostinger.",
     ],
     challenges: [
       {
-        problem: "Website enquiries not reliably reaching the team.",
-        approach: "Fixed the contact form flow and moved enquiry delivery onto Microsoft email services.",
+        problem: "A public signup form is an easy target for bots and repeated submissions.",
+        approach:
+          "Layered checks on the server: a hidden honeypot field, an encrypted timestamp, rate limiting and a duplicate check before anything reaches Brevo.",
       },
     ],
-    learnings: ["Production support is mostly careful diagnosis: reproduce, isolate, then fix."],
+    learnings: ["Spam protection works best in layers; no single check is enough on its own."],
     hasCaseStudy: true,
   },
   {
     slug: "trionova-hackathon",
     title: "Trionova Hackathon",
-    service: "Backend & Payments",
-    category: ["backend"],
+    service: "Registration & Payments",
+    category: ["laravel"],
     type: "Event registration & payments",
     location: "India",
     year: "2026",
     // url: "https://trionova.co/", // TODO(Dhanush): domain has expired (now a GoDaddy for-sale page) — restore if it comes back
-    tone: "#1f5f5b",
+    // Dark blue, to match the showcase image's background.
+    tone: "#13246e",
+    cover: { src: "/images/work/trionova-hackathon/hackathon-showcase.webp", alt: "Trionova hackathon website pages, including the registration section", width: 2880, height: 1800, styled: true },
     summary:
-      "Registration website for a hackathon: teams sign up with their members and pay the entry fee online through Cashfree.",
-    role: "Backend development, database design, payment integration",
-    stack: ["PHP", "Laravel", "JavaScript", "MySQL", "Cashfree Payment Gateway"],
+      "Registration and payment platform for a hackathon: teams sign up with their members and pay the entry fee online through Cashfree.",
+    role: "Backend development, database design, payment integration, deployment",
+    stack: ["PHP", "Laravel", "Eloquent ORM", "MySQL", "Cashfree", "Google Sheets API"],
     contributions: [
-      "Built team registration with dynamic team-member input fields.",
-      "Designed the database structure for teams and their members.",
+      "Built Laravel registration workflows with dynamic team management.",
+      "Designed relational MySQL models and migrations for teams and their members with Eloquent ORM.",
       "Implemented server-side form validation.",
-      "Integrated the Cashfree payment gateway: payment creation and transaction processing.",
-      "Implemented redirection after a successful payment.",
-      "Tested the payment integration in the development environment.",
-      "Worked on deployment and payment-related troubleshooting.",
+      "Integrated Cashfree order creation with server-side payment verification.",
+      "Handled Cashfree webhooks with HMAC-SHA256 signature validation, preventing duplicate transactions.",
+      "Synced registration data to Google Sheets automatically through the Google Sheets API.",
+      "Managed the production deployment and payment troubleshooting.",
     ],
     challenges: [
       {
         problem: "Teams have a variable number of members, all submitted in one form.",
-        approach: "Dynamic member fields on the frontend, validated on the server and stored as related team and member records.",
+        approach: "Dynamic member fields, validated on the server and stored as related team and member records through Eloquent.",
       },
       {
         problem: "Keeping registration and payment state consistent.",
-        approach: "Created the payment from the stored registration and handled the gateway's redirect to confirm the result.",
+        approach:
+          "Verified each payment on the server and validated webhook signatures with HMAC-SHA256, so a payment is recorded only once.",
       },
     ],
     learnings: ["Payment flows need to be designed around failure cases first, not the happy path."],
     hasCaseStudy: true,
-  },
-  {
-    slug: "cosom-tax-solutions",
-    // TODO(Dhanush): TEMPORARY screenshots of the public site, not yet approved. Replace with approved images before deploy.
-    cover: { src: "/images/work/cosom-tax-solutions/temp-desktop.webp", alt: "Cosomtax Solution home page on desktop", width: 2880, height: 1800 },
-    gallery: [{ src: "/images/work/cosom-tax-solutions/temp-mobile.webp", alt: "Cosomtax Solution home page on mobile", width: 780, height: 1688, device: "mobile" }],
-    title: "Cosom Tax Solutions",
-    service: "Development & SEO",
-    category: ["performance"],
-    type: "Tax & accounting services website",
-    location: "India",
-    year: "2026",
-    url: "https://cosomtaxsolution.com/",
-    tone: "#4b5a3a",
-    summary: "Website for a professional tax and accounting services firm, where I worked on development, maintenance and SEO.",
-    role: "Development, maintenance, SEO, deployment",
-    stack: ["Next.js"],
-    contributions: [
-      "Worked on website development and maintenance.",
-      "Developed and maintained service-related pages.",
-      "Worked on SEO improvements, including structured data and schema markup.",
-      "Worked on hosting and deployment.",
-    ],
-    hasCaseStudy: true,
-  },
-  {
-    slug: "fitness-savage-mushroom",
-    title: "Fitness Savage Mushroom",
-    service: "Website development",
-    category: ["frontend"],
-    type: "Fitness brand website",
-    location: null, // TODO(Dhanush): confirm client location
-    year: "2026",
-    tone: "#6b3a3a",
-    summary: "Fitness brand website — my involvement was limited to the website itself.",
-    role: "Website development, responsive layouts, maintenance",
-    stack: [], // TODO(Dhanush): confirm stack and public URL
-    contributions: [
-      "Worked on website development, responsive layouts and content.",
-      "Contributed to website maintenance and deployment.",
-    ],
-    hasCaseStudy: false,
   },
 ];
 
@@ -267,9 +226,8 @@ export const featuredSlugs = [
 ];
 
 export const categoryLabels: Record<ProjectCategory, string> = {
-  backend: "Backend",
-  frontend: "Frontend",
-  performance: "Performance & SEO",
+  laravel: "Laravel",
+  node: "Node.js",
 };
 
 export function getProject(slug: string) {

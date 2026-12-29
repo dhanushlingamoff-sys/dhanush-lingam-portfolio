@@ -6,7 +6,7 @@ export const site = {
   name: "Dhanush Lingam",
   shortName: "Dhanush",
   role: "Junior Backend Developer",
-  location: "Tamil Nadu, India",
+  location: "Coimbatore, India",
   timeZone: "Asia/Kolkata",
   timeZoneLabel: "IST",
   edition: "2026",
@@ -17,7 +17,7 @@ export const site = {
     (process.env.VERCEL_ENV === "production" ? "https://dhanushlingam.vercel.app" : "http://localhost:3000"),
 
   description:
-    "Junior Backend Developer from Tamil Nadu, India, building and maintaining production web applications with PHP, Laravel and MySQL — payments, integrations and performance-tuned websites.",
+    "Junior Backend Developer from Coimbatore, India, building and maintaining production web applications with PHP, Laravel, Node.js, MySQL and PostgreSQL — REST APIs, payment gateways, integrations and deployments.",
 
   /** Transparent cut-out portrait in /public/images (null hides photo slots). */
   photo: "/images/dhanush-hero-v2.png" as string | null,
@@ -26,7 +26,7 @@ export const site = {
 
   email: "dhanushlingamoff@gmail.com",
   phone: "+91 63833 41193" as string | null,
-  resume: "/resume.pdf", // TODO(Dhanush): replace with the updated resume
+  resume: "/Dhanush_Lingam_Resume.pdf",
 
   socials: [
     { label: "GitHub", href: "https://github.com/dhanushlingamoff-sys" },

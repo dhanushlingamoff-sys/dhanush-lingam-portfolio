@@ -113,7 +113,7 @@ export function Hero() {
           </svg>
           <p className="absolute top-1/2 -translate-y-1/2 pl-[var(--gap)] pr-[5em] leading-[1.2]">
             <span className="block">Located</span>
-            <span className="block">in Tamil Nadu,</span>
+            <span className="block">in Coimbatore,</span>
             <span className="block">India</span>
           </p>
           <span className="absolute right-[0.9em] top-[0.9em] flex size-[4.2em] items-center justify-center">

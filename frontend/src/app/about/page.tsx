@@ -9,50 +9,61 @@ import { SkillChip } from "@/components/about/SkillChip";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Dhanush Lingam — a Junior Backend Developer in Tamil Nadu, India, with nearly a year of production experience in PHP, Laravel and MySQL.",
+    "About Dhanush Lingam — a Junior Backend Developer in Coimbatore, India, with nearly a year of production experience in PHP, Laravel, Node.js, MySQL and PostgreSQL.",
   alternates: { canonical: "/about" },
 };
 
 const services = [
   {
     title: "Backend development",
-    text: "Laravel applications, REST APIs, MVC structure, routing, middleware, server-side validation and MySQL database design.",
+    text: "Laravel and Node.js / Express applications, REST APIs, business logic, middleware, server-side validation and MySQL or PostgreSQL databases with Eloquent and Prisma.",
   },
   {
-    title: "Integrations",
-    text: "Payment gateways like Cashfree, email delivery through Microsoft 365 SMTP and Brevo, reCAPTCHA, Google Analytics and Tag Manager.",
+    title: "Payments & integrations",
+    text: "Payment gateways like Cashfree and Razorpay with webhooks and signature verification, email through SMTP, Brevo and Resend, reCAPTCHA and the Google Sheets API.",
   },
   {
-    title: "Performance & SEO",
-    text: "Core Web Vitals, critical CSS, lazy loading, font and script optimisation, structured data and technical SEO audits.",
+    title: "Deployment & security",
+    text: "Production deployments with Git and SSH on Hostinger, GoDaddy, DigitalOcean, Render and Vercel, plus rate limiting, CORS, Helmet and spam protection.",
   },
 ];
 
-/* Only skills confirmed by Dhanush; keep this list honest — no levels or percentages. */
+/* Skills from Dhanush's resume (Dec 2026); keep this list honest — no levels or percentages. */
 const skills: { group: string; items: string[]; learning?: boolean }[] = [
-  { group: "Backend", items: ["PHP", "Laravel", "Node.js", "Express.js", "REST APIs"] },
-  { group: "Databases", items: ["MySQL", "PostgreSQL"] },
+  { group: "Backend", items: ["PHP", "Laravel", "Node.js", "Express.js", "JavaScript", "TypeScript"] },
   {
-    group: "Integrations",
-    items: ["Razorpay", "Cashfree", "SMTP / Brevo", "reCAPTCHA", "Google Analytics / GTM"],
+    group: "API development",
+    items: ["RESTful APIs", "Middleware", "Webhooks", "Error handling", "Server-side validation", "Zod"],
   },
-  { group: "Tools & deployment", items: ["Git & GitHub", "Postman", "cPanel / Hostinger", "Linux server"] },
+  { group: "Databases & ORM", items: ["MySQL", "PostgreSQL", "Eloquent", "Prisma"] },
+  {
+    group: "Security & auth",
+    items: ["HMAC signature verification", "Rate limiting", "CORS", "Helmet", "JWT & sessions (working knowledge)"],
+  },
+  {
+    group: "Payments & integrations",
+    items: ["Cashfree", "Razorpay", "SMTP", "Brevo", "Resend", "reCAPTCHA", "Google Sheets API", "GA4 / GTM"],
+  },
+  {
+    group: "Deployment",
+    items: ["Git & GitHub", "SSH", "Hostinger", "GoDaddy", "DigitalOcean", "Render", "Vercel", "Neon", "AWS (basic)"],
+  },
   {
     group: "Also worked with",
-    items: ["JavaScript", "Blade", "Bootstrap", "Tailwind CSS", "GSAP", "WordPress"],
+    items: ["Postman", "VS Code", "Laragon", "Vite", "WordPress", "HTML & CSS", "Bootstrap", "Tailwind CSS", "jQuery", "React (working knowledge)"],
   },
-  { group: "Currently learning", items: ["TypeScript", "Prisma", "Redis"], learning: true },
 ];
 
 const experience = [
   { company: "Trionova Innovations Pvt. Ltd.", role: "PHP Developer", period: "Jul 2026 – Dec 2026" },
-  { company: "Trionova Technologies Pvt. Ltd.", role: "PHP Developer", period: "Jan 2026 – Jun 2026" },
+  { company: "Trionova Technologies Pvt. Ltd.", role: "PHP Developer", period: "Jan 2026 – Jul 2026" },
+  { company: "Atozerv India Pvt. Ltd.", role: "Web Developer Intern", period: "Feb 2025 – Jul 2025" },
 ];
 
-/* From the resume; confirm against the updated resume when it arrives. */
+/* From the resume (Dec 2026). */
 const education = {
   school: "VSB College of Engineering Technical Campus",
-  degree: "B.Tech, Information Technology",
+  degree: "B.Tech, Information Technology · CGPA 8.3",
   period: "2021 – 2025",
 };
 
@@ -75,8 +86,8 @@ export default function AboutPage() {
       {/* Header */}
       <header className={MEDIUM} style={{ paddingTop: `calc(${SECTION} * 1.33 + 4rem)`, paddingBottom: SECTION }}>
         <h1 className="text-display max-w-[14em]">
-          <SplitReveal as="span" className="block" text="Helping businesses run" />
-          <SplitReveal as="span" className="block" text="on reliable, fast websites" delay={0.05} />
+          <SplitReveal as="span" className="block" text="Backends that keep" />
+          <SplitReveal as="span" className="block" text="real businesses running" delay={0.05} />
         </h1>
       </header>
 
@@ -109,11 +120,11 @@ export default function AboutPage() {
           </svg>
           <p data-reveal="lines" className="-mt-[0.33em] leading-[1.66]">
             I&apos;m a Junior Backend Developer from {site.location}. Since January 2026 I&apos;ve built and maintained
-            production websites with PHP, Laravel and MySQL — contact forms that actually deliver, payment flows,
-            integrations, deployments and a lot of performance work.
+            production web applications with PHP, Laravel, Node.js, MySQL and PostgreSQL — payment gateways,
+            registration workflows, email services, integrations and deployments.
           </p>
           <p data-reveal="item" className="pt-[0.5em] leading-[1.66] opacity-[0.62]">
-            Currently growing in Node.js, Express and PostgreSQL
+            It started with a web developer internship in 2025
             <AnimatedDots />
           </p>
           {site.resume ? (
@@ -125,7 +136,7 @@ export default function AboutPage() {
           ) : null}
         </div>
         <div className="w-[65%] max-[840px]:w-full max-[840px]:pt-[calc(var(--section)/1.15)] max-[540px]:pt-[calc(var(--section)*.5)]">
-          <div data-reveal="image">
+          <div data-reveal="image" className="overflow-hidden">
             <AboutImage />
           </div>
         </div>
@@ -170,7 +181,7 @@ export default function AboutPage() {
             Tools I work with
           </h2>
           <p data-reveal="lines" data-reveal-delay="0.1" className="max-w-[22em] leading-[1.66] text-muted">
-            What I use in production work, and what I&apos;m learning next. No ratings, no buzzwords.
+            What I&apos;ve used in production and project work. No ratings, no buzzwords.
           </p>
         </div>
         <ul className="group/list border-b border-line">
@@ -245,8 +256,8 @@ export default function AboutPage() {
               since &apos;26
             </h2>
             <p data-reveal="lines" data-reveal-delay="0.1" className="mt-[1.5em] leading-[1.66]">
-              Nearly a year of shipping and maintaining live websites at Trionova — owning the backend, the
-              integrations and the performance work, and learning from every deploy.
+              Nearly a year of shipping and maintaining live web applications at Trionova — backend logic,
+              payments, integrations and deployments, and learning from every deploy.
             </p>
           </div>
         </div>

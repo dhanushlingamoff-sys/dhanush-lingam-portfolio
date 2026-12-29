@@ -62,8 +62,8 @@ const personJsonLd = {
   name: site.name,
   jobTitle: site.role,
   url: site.url,
-  address: { "@type": "PostalAddress", addressRegion: "Tamil Nadu", addressCountry: "IN" },
-  knowsAbout: ["PHP", "Laravel", "MySQL", "REST APIs", "Node.js", "Web performance"],
+  address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },
+  knowsAbout: ["PHP", "Laravel", "Node.js", "Express.js", "MySQL", "PostgreSQL", "REST APIs", "Payment gateway integration"],
   sameAs: site.socials.map((s) => s.href),
 };
 

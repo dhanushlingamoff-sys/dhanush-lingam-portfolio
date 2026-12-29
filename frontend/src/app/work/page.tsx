@@ -6,7 +6,7 @@ import { WorkBrowser } from "@/components/work/WorkBrowser";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Production websites I've built and maintained with PHP, Laravel and MySQL — payment integration, performance optimisation, technical SEO and frontend interaction.",
+    "Production web applications I've built and maintained with PHP, Laravel, Node.js, MySQL and PostgreSQL — REST APIs, payment gateways, integrations and deployments.",
   alternates: { canonical: "/work" },
 };
 
