@@ -7,7 +7,7 @@ Flow and motion patterns adapted from dennissnellenberg.com; content depth from 
 ```
 /                     Home
 /work                 All projects (filterable)
-/work/[slug]          Case study (vetora, trionova, trionova-hackathon, trionova-v2, cosom)
+/work/[slug]          Case study (vetora, matrimony, trionova, trionova-hackathon)
 /about                About, journey, how I work
 /contact              Contact form
 /resume               Resume (PDF view + download)
