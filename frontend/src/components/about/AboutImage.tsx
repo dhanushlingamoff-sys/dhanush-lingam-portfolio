@@ -31,8 +31,8 @@ export function AboutImage() {
   return (
     <div ref={ref} className="relative aspect-[1/1.15] overflow-hidden bg-hero max-[840px]:aspect-[1/1.1] max-[540px]:aspect-[1/1.25]">
       {site.aboutPhoto ? (
-        /* The whole photo, uncropped: fitted inside the panel and standing on its bottom edge. */
-        <div data-about-photo className="absolute inset-x-0 bottom-0 top-[8%]">
+        /* The whole photo, uncropped, standing on the panel's bottom edge. Same figure size as the earlier, taller photo. */
+        <div data-about-photo className="absolute inset-x-0 bottom-0 top-[16%]">
           <Image
             src={site.aboutPhoto}
             alt={`Portrait of ${site.name}`}

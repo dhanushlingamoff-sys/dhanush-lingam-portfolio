@@ -92,12 +92,12 @@ export function Hero() {
               src={site.photo}
               alt={`Portrait of ${site.name}`}
               width={866}
-              height={1628}
+              height={1480}
               quality={90}
               priority
               sizes="(min-width: 768px) 55vh, 60vw"
-              /* Sized so the figure matches the earlier framing: top of the head at 12%, waistline at ~99% of the screen. */
-              className="absolute -bottom-[12.5%] left-1/2 h-[100.5%] w-auto max-w-none -translate-x-1/2 select-none"
+              /* Top of the head at 12% of the screen; the photo reaches past the bottom of the section (115vh), so its cut edge never shows while scrolling. */
+              className="absolute -bottom-[16%] left-1/2 h-[104%] w-auto max-w-none -translate-x-1/2 select-none"
             />
           ) : null}
         </div>

@@ -10,14 +10,12 @@ import { Magnetic } from "@/components/ui/Magnetic";
  * docs/API_CONTRACT.md:  POST {NEXT_PUBLIC_API_URL}/api/v1/contact
  */
 
-type Field = "name" | "email" | "company" | "subject" | "message";
+type Field = "name" | "email" | "message";
 type Status = "idle" | "sending" | "success" | "error";
 
 const fields: { name: Field; label: string; placeholder: string; type?: string; required?: boolean; multiline?: boolean }[] = [
   { name: "name", label: "What's your name?", placeholder: "Your name *", required: true },
   { name: "email", label: "What's your email?", placeholder: "you@company.com *", type: "email", required: true },
-  { name: "company", label: "What's the name of your organisation?", placeholder: "Company or organisation" },
-  { name: "subject", label: "What are you reaching out about?", placeholder: "Job opportunity, freelance project, just saying hi…" },
   { name: "message", label: "Your message", placeholder: "Hello Dhanush, … *", required: true, multiline: true },
 ];
 
@@ -44,8 +42,6 @@ export function ContactForm() {
     const data = {
       name: raw.name ?? "",
       email: raw.email ?? "",
-      company: raw.company ?? "",
-      subject: raw.subject ?? "",
       message: raw.message ?? "",
     };
 
@@ -141,7 +137,7 @@ export function ContactForm() {
             ) : (
               <input
                 type={f.type ?? "text"}
-                autoComplete={f.name === "email" ? "email" : f.name === "name" ? "name" : f.name === "company" ? "organization" : "off"}
+                autoComplete={f.name === "email" ? "email" : f.name === "name" ? "name" : "off"}
                 {...common}
               />
             )}

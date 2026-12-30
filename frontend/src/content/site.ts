@@ -20,9 +20,9 @@ export const site = {
     "Junior Backend Developer from Coimbatore, India, building and maintaining production web applications with PHP, Laravel, Node.js, MySQL and PostgreSQL — REST APIs, payment gateways, integrations and deployments.",
 
   /** Transparent cut-out portrait in /public/images (null hides photo slots). */
-  photo: "/images/dhanush-hero-v2.png" as string | null,
+  photo: "/images/dhanush-hero-v2-2.png" as string | null,
   /** About page portrait (shown in full). Rename the file when replacing it, so browsers don't serve a cached copy. */
-  aboutPhoto: "/images/dhanush-about-v2.png" as string | null,
+  aboutPhoto: "/images/dhanush-about-v2-2.png" as string | null,
 
   email: "dhanushlingamoff@gmail.com",
   phone: "+91 63833 41193" as string | null,
